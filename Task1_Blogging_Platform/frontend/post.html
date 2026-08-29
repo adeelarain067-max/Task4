@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post | Rhombix Blog</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Rhombix Blog</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="admin/login.html">Admin Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="postDetail" class="post-detail">Loading...</div>
+
+    <div class="comments-section">
+      <h2>Comments</h2>
+      <div class="comment-form">
+        <input type="text" id="commentName" placeholder="Your name*">
+        <input type="email" id="commentEmail" placeholder="Your email (optional)">
+        <textarea id="commentMessage" rows="3" placeholder="Write a comment*"></textarea>
+        <button id="submitComment">Post Comment</button>
+      </div>
+      <div id="commentList"></div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 Rhombix Blog</footer>
+
+  <script src="js/post.js"></script>
+</body>
+</html>

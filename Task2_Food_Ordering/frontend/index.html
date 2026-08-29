@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhombix Foods</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🍔 Rhombix Foods</div>
+    <div class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="cart.html">Cart <span class="cart-badge" id="cartCount">0</span></a>
+      <a href="orders.html">My Orders</a>
+      <a id="authLink" href="login.html">Login</a>
+      <a href="admin/login.html">Admin</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Craving something delicious?</h1>
+    <p>Order fresh food, delivered fast.</p>
+  </div>
+
+  <div class="container">
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search dishes...">
+      <label for="categoryFilter">Category:</label>
+      <select id="categoryFilter" title="Filter by category"><option value="All">All Categories</option></select>
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+    <div id="loader" class="loader">Loading menu...</div>
+  </div>
+
+  <footer>&copy; 2026 Rhombix Foods — Built for Rhombix Technologies Internship Task 2</footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

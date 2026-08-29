@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Rhombix Blog</title>
+<link rel="stylesheet" href="css/admin.css">
+<link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard">
+    <div class="sidebar">
+      <h2>Rhombix Blog</h2>
+      <a data-view="posts" class="active">Manage Posts</a>
+      <a data-view="comments">Manage Comments</a>
+      <a href="../index.html" target="_blank">View Site ↗</a>
+      <a class="logout" id="logoutBtn">Logout</a>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <h1 id="viewTitle">Manage Posts</h1>
+        <button class="btn" id="newPostBtn">+ New Post</button>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div id="postsView">
+        <table>
+          <thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Published</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="postsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="commentsView" style="display:none;">
+        <table>
+          <thead><tr><th>Post</th><th>Name</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="commentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Create/Edit Modal -->
+  <div class="modal-overlay" id="postModal" style="display:none;">
+    <div class="modal">
+      <h2 id="modalTitle">New Post</h2>
+      <input type="hidden" id="postId">
+      <label>Title</label>
+      <input type="text" id="postTitle">
+      <label>Excerpt (short summary)</label>
+      <input type="text" id="postExcerpt">
+      <label>Category</label>
+      <input type="text" id="postCategory" placeholder="e.g. Technology, Lifestyle">
+      <label>Tags (comma separated)</label>
+      <input type="text" id="postTags" placeholder="e.g. nodejs, mongodb, tips">
+      <label>Cover Image</label>
+      <input type="file" id="postImage" accept="image/*">
+      <label>Content</label>
+      <div id="quillEditor"></div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="cancelModal">Cancel</button>
+        <button class="btn" id="savePostBtn">Save Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

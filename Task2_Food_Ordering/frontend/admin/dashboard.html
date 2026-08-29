@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Rhombix Foods</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="dashboard">
+    <div class="sidebar">
+      <h2>Rhombix Foods</h2>
+      <a data-view="menu" class="active">Manage Menu</a>
+      <a data-view="orders">Track Orders</a>
+      <a href="../index.html" target="_blank">View Site ↗</a>
+      <a class="logout" id="logoutBtn">Logout</a>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <h1 id="viewTitle">Manage Menu</h1>
+        <button class="btn" id="newItemBtn">+ New Menu Item</button>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div id="menuView">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
+          <tbody id="menuTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="ordersView" style="display:none;">
+        <table>
+          <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="itemModal" style="display:none;">
+    <div class="modal">
+      <h2 id="modalTitle">New Menu Item</h2>
+      <input type="hidden" id="itemId">
+      <label>Name</label>
+      <input type="text" id="itemName">
+      <label>Description</label>
+      <textarea id="itemDescription" rows="2"></textarea>
+      <label>Price (Rs.)</label>
+      <input type="number" id="itemPrice">
+      <label>Category</label>
+      <input type="text" id="itemCategory" placeholder="e.g. Starters, Main Course, Desserts, Beverages">
+      <label>Image</label>
+      <input type="file" id="itemImage" accept="image/*">
+      <label><input type="checkbox" id="itemAvailable" checked style="width:auto; margin-right:6px;">Available</label>
+      <div class="modal-actions">
+        <button class="btn secondary" id="cancelModal">Cancel</button>
+        <button class="btn" id="saveItemBtn">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

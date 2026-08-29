@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhombix Blog</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Rhombix Blog</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="admin/login.html">Admin Login</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome to Rhombix Blog</h1>
+    <p>Read, search and discover articles across every category</p>
+  </div>
+
+  <div class="container">
+    <div class="filters">
+      <label class="sr-only" for="searchInput">Search posts</label>
+      <input type="text" id="searchInput" placeholder="Search posts by title, content or tags..." aria-label="Search posts by title, content or tags">
+      <label class="sr-only" for="categoryFilter">Filter posts by category</label>
+      <select id="categoryFilter" aria-label="Filter posts by category">
+        <option value="All">All Categories</option>
+      </select>
+      <button id="searchBtn" aria-label="Search posts">Search</button>
+    </div>
+
+    <div id="postGrid" class="post-grid"></div>
+    <div id="loader" class="loader" hidden>Loading posts...</div>
+    <div id="pagination" class="pagination"></div>
+  </div>
+
+  <footer>&copy; 2026 Rhombix Blog — Built for Rhombix Technologies Internship Task 1</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

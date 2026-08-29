@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | Rhombix Foods</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🍔 Rhombix Foods</div>
+    <div class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="cart.html">Cart <span class="cart-badge" id="cartCount">0</span></a>
+      <a href="orders.html">My Orders</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom:20px;">My Orders</h1>
+    <div id="ordersList"></div>
+  </div>
+
+  <footer>&copy; 2026 Rhombix Foods</footer>
+
+  <script src="js/cart.js"></script>
+  <script>
+    const API_BASE = 'http://localhost:5001/api';
+    const token = localStorage.getItem('customerToken');
+    const ordersList = document.getElementById('ordersList');
+
+    async function loadOrders() {
+      if (!token) { ordersList.innerHTML = '<div class="empty-state">Please <a href="login.html">login</a> to view your orders.</div>'; return; }
+      try {
+        const res = await fetch(`${API_BASE}/orders/my`, { headers: { Authorization: `Bearer ${token}` } });
+        const orders = await res.json();
+        if (orders.length === 0) { ordersList.innerHTML = '<div class="empty-state">No orders yet. Go order something tasty!</div>'; return; }
+        ordersList.innerHTML = orders.map(o => `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Order #${o._id.slice(-6).toUpperCase()}</strong>
+              <span class="status">${o.status}</span>
+            </div>
+            <p style="color:#6b7280; font-size:13px; margin:6px 0;">${new Date(o.createdAt).toLocaleString()}</p>
+            <ul style="margin:10px 0 10px 20px;">
+              ${o.items.map(i => `<li>${i.name} x${i.quantity} — Rs. ${i.price * i.quantity}</li>`).join('')}
+            </ul>
+            <strong>Total: Rs. ${o.totalAmount}</strong>
+          </div>
+        `).join('');
+      } catch (err) {
+        ordersList.innerHTML = '<div class="empty-state">Could not load orders.</div>';
+      }
+    }
+    loadOrders();
+  </script>
+</body>
+</html>
